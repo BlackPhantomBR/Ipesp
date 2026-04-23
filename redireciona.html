@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Redirecionando para o sistema...</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            max-width: 400px;
+            width: 90%;
+        }
+        
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #4361ee;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        h2 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        p {
+            color: #666;
+            margin: 10px 0;
+        }
+        
+        .mensagem {
+            font-size: 14px;
+            color: #888;
+            margin-top: 20px;
+        }
+        
+        .btn-manual {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #4361ee;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+        
+        .btn-manual:hover {
+            background: #3a0ca3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="spinner"></div>
+        <h2>Redirecionando...</h2>
+        <p>Aguarde um momento, você será direcionado para o sistema.</p>
+        <div class="mensagem">
+            <i>⏳ Redirecionamento automático em instantes...</i>
+        </div>
+        <a href="login.php" class="btn-manual">🔗 Clique aqui se não for redirecionado</a>
+    </div>
+    
+    <script>
+        // Redirecionar diretamente para login.php
+        window.location.href = 'login.php';
+    </script>
+</body>
+</html>

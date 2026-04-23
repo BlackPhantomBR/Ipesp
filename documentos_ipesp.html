@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPESP 2026 - Central de Documentos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* Cabeçalho */
+        .header {
+            background: white;
+            border-radius: 16px 16px 0 0;
+            padding: 25px 30px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        /* Botão Voltar */
+        .btn-back {
+            position: absolute;
+            left: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #1e3c72;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+
+        .btn-back:hover {
+            background: #f39c12;
+            transform: translateY(-50%) scale(1.02);
+        }
+
+        .header h1 {
+            color: #1e3c72;
+            font-size: 1.8em;
+            margin-bottom: 8px;
+        }
+
+        .header h1 span {
+            color: #f39c12;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .header .badge {
+            background: #e8f0fe;
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-family: monospace;
+            font-size: 12px;
+            color: #1e3c72;
+        }
+
+        /* Grid de documentos */
+        .docs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+            padding: 25px;
+            background: #f0f4f8;
+            border-radius: 0 0 16px 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* Card individual */
+        .doc-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .doc-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        /* Área do PDF (pré-visualização) */
+        .pdf-preview {
+            background: #f5f5f5;
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .preview-placeholder {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .preview-placeholder .pdf-icon {
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+
+        .preview-placeholder p {
+            color: #888;
+            font-size: 12px;
+        }
+
+        .open-pdf-btn {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background: rgba(0,0,0,0.65);
+            color: white;
+            border: none;
+            padding: 4px 10px;
+            border-radius: 16px;
+            font-size: 11px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .open-pdf-btn:hover {
+            background: #f39c12;
+        }
+
+        /* Conteúdo do card */
+        .card-content {
+            padding: 15px;
+        }
+
+        .doc-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #1e3c72;
+            margin-bottom: 6px;
+            line-height: 1.3;
+        }
+
+        .doc-filename {
+            font-family: monospace;
+            font-size: 10px;
+            background: #f0f0f0;
+            padding: 3px 6px;
+            border-radius: 4px;
+            display: inline-block;
+            margin: 6px 0;
+            word-break: break-all;
+            color: #555;
+        }
+
+        .doc-desc {
+            font-size: 12px;
+            color: #777;
+            line-height: 1.35;
+            margin: 8px 0;
+        }
+
+        /* Botões */
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .btn {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: #1e3c72;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2a5298;
+        }
+
+        .btn-secondary {
+            background: #f39c12;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #e67e22;
+        }
+
+        /* Modal para visualização em tela cheia */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 1000;
+            animation: fadeIn 0.25s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            position: relative;
+            width: 92%;
+            height: 92%;
+            margin: 30px auto;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .modal-header {
+            background: #1e3c72;
+            color: white;
+            padding: 10px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .close-modal:hover {
+            color: #f39c12;
+        }
+
+        .modal-iframe {
+            width: 100%;
+            height: calc(100% - 46px);
+            border: none;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 15px;
+            margin-top: 15px;
+            color: rgba(255,255,255,0.75);
+            font-size: 11px;
+        }
+
+        /* Botão Voltar - versão mobile */
+        @media (max-width: 768px) {
+            .btn-back {
+                position: static;
+                transform: none;
+                margin-bottom: 15px;
+                display: inline-flex;
+                justify-content: center;
+            }
+            .header {
+                display: flex;
+                flex-direction: column;
+            }
+            .docs-grid {
+                grid-template-columns: 1fr;
+                padding: 15px;
+                gap: 15px;
+            }
+            .button-group {
+                flex-direction: column;
+                gap: 8px;
+            }
+            .pdf-preview {
+                height: 130px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="https://www.ipesp.edu.br" class="btn-back">
+                ← Voltar para IPESP
+            </a>
+            <h1>📄 IPESP <span>2026</span></h1>
+            <p>Documentos institucionais - Visualize e faça download</p>
+        </div>
+
+        <div class="docs-grid" id="docsGrid">
+            <!-- Documentos serão carregados via JavaScript -->
+        </div>
+
+        <div class="footer">
+            <p>🔒 Documentos oficiais do Instituto de Educação Pró Energia de São Paulo</p>
+            <p style="margin-top: 5px; font-size: 10px;">© IPESP 2026 - Todos os direitos reservados</p>
+        </div>
+    </div>
+
+    <!-- Modal para visualização em tela cheia -->
+    <div id="pdfModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Visualizando PDF</h3>
+                <button class="close-modal" onclick="closeModal()">&times;</button>
+            </div>
+            <iframe id="modalIframe" class="modal-iframe" src=""></iframe>
+        </div>
+    </div>
+
+    <script>
+        // Lista de documentos
+        const documentos = [
+            {
+                nome: "Carta de Apresentação - IPESP 2026",
+                arquivo: "Carta de Apresentação - IPESP 2026.pdf",
+                descricao: "Documento oficial de apresentação institucional do IPESP para 2026.",
+                data: "2023"
+            },
+            {
+                nome: "Complemento IPESP - Carta de Apresentação",
+                arquivo: "Complemento-IPESP_Carta_Apresentação.pdf",
+                descricao: "Informações complementares e anexos à carta de apresentação.",
+                data: "2023"
+            },
+            {
+                nome: "Cartão CNPJ - 2026",
+                arquivo: "CARTAO CNPJ - 2026.pdf",
+                descricao: "Comprovante de CNPJ atualizado para o exercício de 2026.",
+                data: "2026"
+            },
+            {
+                nome: "Certidão JUCESP Simplificada",
+                arquivo: "certidão jucesp simplficada - CONTRATO SOCIAL.pdf",
+                descricao: "Certidão simplificada da JUCESP com o contrato social.",
+                data: "2024"
+            }
+        ];
+
+        // Base URL
+        const baseUrl = "https://www.ipesp.edu.br/documentos_ipesp/";
+
+        // Abrir modal
+        function openModal(pdfUrl, titulo) {
+            const modal = document.getElementById('pdfModal');
+            const modalIframe = document.getElementById('modalIframe');
+            const modalTitle = document.getElementById('modalTitle');
+            
+            modalIframe.src = pdfUrl;
+            modalTitle.textContent = titulo;
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Fechar modal
+        function closeModal() {
+            const modal = document.getElementById('pdfModal');
+            const modalIframe = document.getElementById('modalIframe');
+            
+            modal.style.display = 'none';
+            modalIframe.src = '';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Fechar com ESC
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // Fechar clicando fora
+        document.getElementById('pdfModal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        // Download
+        async function downloadPDF(url, filename) {
+            try {
+                const response = await fetch(url);
+                if (!response.ok) throw new Error('Erro ao baixar');
+                const blob = await response.blob();
+                const blobUrl = window.URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = blobUrl;
+                link.download = filename;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                window.URL.revokeObjectURL(blobUrl);
+            } catch (error) {
+                alert('Erro ao baixar o arquivo. Tente novamente.');
+            }
+        }
+
+        // Renderizar
+        function renderizarDocumentos() {
+            const grid = document.getElementById('docsGrid');
+            grid.innerHTML = '';
+
+            documentos.forEach(doc => {
+                const pdfUrl = baseUrl + encodeURIComponent(doc.arquivo);
+                const card = document.createElement('div');
+                card.className = 'doc-card';
+                
+                card.innerHTML = `
+                    <div class="pdf-preview" onclick="openModal('${pdfUrl}', '${escapeHtml(doc.nome)}')">
+                        <div class="preview-placeholder">
+                            <div class="pdf-icon">📄</div>
+                            <p>Clique para visualizar</p>
+                        </div>
+                        <button class="open-pdf-btn" onclick="event.stopPropagation(); openModal('${pdfUrl}', '${escapeHtml(doc.nome)}')">
+                            🔍 Visualizar
+                        </button>
+                    </div>
+                    <div class="card-content">
+                        <div class="doc-title">${escapeHtml(doc.nome)}</div>
+                        <div class="doc-filename">📎 ${escapeHtml(doc.arquivo)}</div>
+                        <div class="doc-desc">${escapeHtml(doc.descricao)}</div>
+                        <div class="button-group">
+                            <button class="btn btn-primary" onclick="openModal('${pdfUrl}', '${escapeHtml(doc.nome)}')">
+                                👁️ Visualizar
+                            </button>
+                            <button class="btn btn-secondary" onclick="downloadPDF('${pdfUrl}', '${escapeHtml(doc.arquivo)}')">
+                                ⬇️ Baixar
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/[&<>]/g, function(m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', renderizarDocumentos);
+    </script>
+</body>
+</html>
